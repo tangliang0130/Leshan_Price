@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>乐山家具定制 - 专业定制报价系统</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-text: #1d1d1f;
+            --secondary-text: #86868b;
+            --tertiary-text: #a1a1a6;
+            --background: #ffffff;
+            --surface: #f5f5f7;
+            --card-background: #fbfbfd;
+            --accent-blue: #007aff;
+            --accent-blue-hover: #0056cc;
+            --accent-green: #34c759;
+            --accent-red: #ff3b30;
+            --accent-orange: #ff9500;
+            --border-light: #d2d2d7;
+            --shadow-light: rgba(0, 0, 0, 0.04);
+            --shadow-medium: rgba(0, 0, 0, 0.08);
+            --shadow-heavy: rgba(0, 0, 0, 0.16);
+            --radius-small: 8px;
+            --radius-medium: 12px;
+            --radius-large: 16px;
+            --spacing-xs: 8px;
+            --spacing-sm: 16px;
+            --spacing-md: 24px;
+            --spacing-lg: 32px;
+            --spacing-xl: 48px;
+            --spacing-xxl: 64px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--background);
+            color: var(--primary-text);
+            line-height: 1.47059;
+            font-size: 17px;
+            font-weight: 400;
+            letter-spacing: -0.022em;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            scroll-behavior: smooth;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--background) 0%, var(--surface) 100%);
+            padding: 120px var(--spacing-md) 80px;
+            text-align: center;
+            position: relative;
+            min-height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 20%, rgba(0, 122, 255, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(52, 199, 89, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            line-height: 1.07143;
+            font-weight: 700;
+            letter-spacing: -0.005em;
+            color: var(--primary-text);
+            margin-bottom: var(--spacing-md);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        .hero p {
+            font-size: 24px;
+            line-height: 1.381;
+            font-weight: 400;
+            letter-spacing: 0.011em;
+            color: var(--secondary-text);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--accent-blue);
+            color: white;
+            text-decoration: none;
+            padding: 16px 32px;
+            border-radius: var(--radius-medium);
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 4px 20px rgba(0, 122, 255, 0.3);
+        }
+
+        .cta-button:hover {
+            background: var(--accent-blue-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 122, 255, 0.4);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 88px var(--spacing-md);
+            background: var(--background);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 48px;
+            line-height: 1.08349;
+            font-weight: 600;
+            letter-spacing: -0.003em;
+            text-align: center;
+            margin-bottom: 64px;
+            color: var(--primary-text);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-xl);
+        }
+
+        .feature-card {
+            background: var(--card-background);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-large);
+            padding: var(--spacing-lg);
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px var(--shadow-light);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px var(--shadow-medium);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: var(--spacing-md);
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+            color: var(--primary-text);
+        }
+
+        .feature-card p {
+            color: var(--secondary-text);
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--surface);
+            padding: var(--spacing-xl) var(--spacing-md);
+            text-align: center;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .footer p {
+            color: var(--secondary-text);
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+                line-height: 1.125;
+            }
+            .hero p {
+                font-size: 18px;
+            }
+            .section-title {
+                font-size: 32px;
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-md);
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="hero-content fade-in">
+            <h1>乐山家具定制</h1>
+            <p>专业、精准、高效的定制家具报价计算系统</p>
+            <a href="乐山家具定制报价系统-终极版.html" class="cta-button">开始使用报价系统</a>
+        </div>
+    </div>
+
+    <div class="features">
+        <div class="container">
+            <h2 class="section-title fade-in">系统特色功能</h2>
+            
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <span class="feature-icon">📐</span>
+                    <h3>智能柜体计算</h3>
+                    <p>自动计算柜体展开面积，支持横隔板、竖隔板等复杂结构，精确到每个细节</p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <span class="feature-icon">🚪</span>
+                    <h3>高级门板配置</h3>
+                    <p>支持全覆盖/非全覆盖模式，玻璃门替换计算，开放格面积智能扣减</p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <span class="feature-icon">🔧</span>
+                    <h3>智能铰链计算</h3>
+                    <p>根据门高自动计算铰链数量，每套铰链个数 = ⌊门高/50⌋ + 1，精确配套</p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <span class="feature-icon">🎨</span>
+                    <h3>丰富材料库</h3>
+                    <p>包含柜体板材、门板、五金件、石材等多种材料，支持搜索和实时价格显示</p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <span class="feature-icon">📊</span>
+                    <h3>专业报价单</h3>
+                    <p>自动生成详细报价清单，支持Excel导出，包含材质规格、数量、单价等完整信息</p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <span class="feature-icon">📱</span>
+                    <h3>响应式设计</h3>
+                    <p>苹果风格现代界面，完美适配桌面和移动设备，操作简单直观</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="container">
+            <p>&copy; 2024 乐山家具定制. 专业定制家具报价系统 | 版本: 终极版 v1.0</p>
+        </div>
+    </div>
+
+    <script>
+        // 添加滚动动画
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease-out forwards';
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
